@@ -2,14 +2,13 @@ package all
 
 import "errors"
 
-// Join returns the first error only.
+// Join keeps all errors detectable via errors.Is.
 func Join(errs ...error) error {
+	var out error
 	for _, e := range errs {
-		if e != nil {
-			return e
-		}
+		out = errors.Join(out, e)
 	}
-	return nil
+	return out
 }
 
 var ErrA = errors.New("a")
